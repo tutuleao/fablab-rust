@@ -1,0 +1,19 @@
+{
+  "name": "rede-fab-lab-presidente-prudente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de gestão do Fab Lab da Rede SESI de Presidente Prudente",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "start:env": "node --env-file=.env server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0"
+  }
+}

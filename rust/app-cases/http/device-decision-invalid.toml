@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/device/visit-requests/7b000000-0000-4000-8000-000000000001/decision"
+body = '{"decision":"talvez"}'
+
+[request.headers]
+Content-Type = "application/json"
+x-device-token = "device-token-port"
+
+[response]
+status = 400
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

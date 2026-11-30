@@ -1,0 +1,12 @@
+[request]
+method = "POST"
+path = "/api/logout"
+
+[response]
+status = 200
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+set-cookie = "fablab_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0"
+x-content-type-options = "nosniff"

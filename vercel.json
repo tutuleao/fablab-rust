@@ -1,0 +1,23 @@
+{
+  "headers": [
+    {
+      "source": "/js/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/(.*).html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ],
+  "rewrites": [
+    { "source": "/app", "destination": "/app.html" },
+    { "source": "/projetos", "destination": "/projetos.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin.html", "destination": "/index.html" },
+    { "source": "/admin/dashboard", "destination": "/admin-dashboard.html" }
+  ]
+}

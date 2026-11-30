@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/"
+body = "{}"
+
+[request.headers]
+Content-Type = "application/json"
+Cookie = "fablab_session=eyJ1aWQiOiIzMzMzMzMzMy0zMzMzLTQzMzMtODMzMy0zMzMzMzMzMzMzMzMiLCJyb2xlIjoic3R1ZGVudCIsInB2IjoiX2NUbVpzV2hfNURkczJ4eCIsImV4cCI6NDEwMjQ0NDgwMDAwMH0.DEv7tYZlaw_zkdOY2qK7xVUr9Gy5GSsoPj5NP4_fm_k"
+
+[response]
+status = 404
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

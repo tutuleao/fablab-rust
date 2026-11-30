@@ -1,0 +1,14 @@
+[request]
+method = "GET"
+path = "/api/device/visit-requests/pending"
+
+[request.headers]
+x-device-token = "device-token-port"
+
+[response]
+status = 200
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

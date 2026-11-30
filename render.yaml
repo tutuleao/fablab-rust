@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: fablab-rust
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SUPABASE_URL
+        value: https://nrtmchuqnejjfekkcmuj.supabase.co
+      # Preencha no dashboard do Render (mesmos valores da Vercel).
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: DEVICE_TOKEN
+        sync: false

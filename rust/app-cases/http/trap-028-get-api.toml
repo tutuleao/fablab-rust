@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/health?deep=18446744073709551616"
+
+[response]
+status = 200
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

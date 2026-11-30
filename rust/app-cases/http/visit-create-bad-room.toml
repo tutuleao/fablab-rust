@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/student-visits"
+body = '{"room":"Z","purpose":"Teste","students":5,"avgTime":"50 min"}'
+
+[request.headers]
+Content-Type = "application/json"
+Cookie = "fablab_session=eyJ1aWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJyb2xlIjoidXNlciIsInB2IjoiRlFnSFd2Q0R2bDhsU3hCTCIsImV4cCI6NDEwMjQ0NDgwMDAwMH0.gXqeOJ5k2TpYAacY_SZkO9H_DGSTM0r2gHVqCoHy5Ns"
+
+[response]
+status = 401
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

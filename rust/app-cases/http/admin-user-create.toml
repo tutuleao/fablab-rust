@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/admin/users"
+body = '{"name":"Professor Novo","username":"professor.novo","password":"senha123"}'
+
+[request.headers]
+Content-Type = "application/json"
+Cookie = "fablab_session=eyJ1aWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJyb2xlIjoiYWRtaW4iLCJwdiI6IlA1LTIxd1BTd3AyWHhpWnAiLCJleHAiOjQxMDI0NDQ4MDAwMDB9.KuBJ667EKMFJwZqBqufWLRW9dZX3uEEqA_6cch-MJe8"
+
+[response]
+status = 201
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

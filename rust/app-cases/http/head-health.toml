@@ -1,0 +1,11 @@
+[request]
+method = "HEAD"
+path = "/api/health"
+
+[response]
+status = 405
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

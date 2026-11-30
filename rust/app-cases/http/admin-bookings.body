@@ -1,0 +1,1 @@
+{"bookings":[{"id":"[..]","userId":"[..]","userName":"Professor(a)","userLogin":"professor","date":"[..]","weekStart":"[..]","dayKey":"tue","slots":[{"start":"08:00","end":"09:00","minutes":50}],"start":"08:00","end":"09:00","room":"A","students":12,"purpose":"Aula de robótica","machineId":"[..]","machineName":"Impressora 3D","createdAt":"[..]","doneAt":"[..]"}]}

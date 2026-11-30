@@ -1,0 +1,16 @@
+[request]
+method = "PATCH"
+path = "/api/admin/machines/6a000000-0000-4000-8000-000000000001"
+body = '{"name":"Impressora 3D grande"}'
+
+[request.headers]
+Content-Type = "application/json"
+Cookie = "fablab_session=eyJ1aWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJyb2xlIjoiYWRtaW4iLCJwdiI6IlA1LTIxd1BTd3AyWHhpWnAiLCJleHAiOjQxMDI0NDQ4MDAwMDB9.KuBJ667EKMFJwZqBqufWLRW9dZX3uEEqA_6cch-MJe8"
+
+[response]
+status = 200
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

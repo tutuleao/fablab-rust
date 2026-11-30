@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#e30613" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Agenda das salas e painel da Rede Fab Lab Presidente Prudente." />
+    <title>Entrar no Fab Lab Presidente Prudente</title>
+
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Fab Lab" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css?v=20261124a" />
+    <link rel="stylesheet" href="/css/dose.css?v=20261124a" />
+  </head>
+  <body class="login-page">
+    <main class="login-shell">
+      <section class="login-card">
+        <div class="login-card-top">
+          <a class="brand" href="/" aria-label="Rede Fab Lab Presidente Prudente">
+            <span class="brand-mark"><img src="/img/logo.svg" alt="" width="44" height="44" /></span>
+            <span class="brand-text">
+              <strong>REDE FAB LAB</strong>
+              <small>Presidente Prudente</small>
+            </span>
+          </a>
+          <span class="pill">Acesso ao sistema</span>
+        </div>
+
+        <div class="login-heading">
+          <h1>Rede Fab Lab<br /><span>Presidente Prudente</span></h1>
+          <p class="muted">Entre com o seu usuário. Professores vão para a agenda e administradores para o painel.</p>
+        </div>
+
+        <form id="login-form" class="form" novalidate>
+          <label class="field">
+            <span>Usuário</span>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="Digite seu usuário"
+              required
+              autofocus
+            />
+          </label>
+
+          <label class="field">
+            <span>Senha</span>
+            <span class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+                required
+              />
+              <button type="button" class="toggle-pass" id="toggle-password" aria-label="Mostrar senha">Mostrar</button>
+            </span>
+          </label>
+
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Entrar</button>
+        </form>
+
+        <div class="login-register">
+          <span>É aluno e ainda não tem conta?</span>
+          <button type="button" class="link-btn" id="open-student-register">Criar conta de aluno</button>
+        </div>
+
+        <div class="login-footer">
+          <span>SESI. Educação para a indústria.</span>
+          <span>Uso interno da unidade.</span>
+        </div>
+      </section>
+
+      <aside class="login-side" aria-label="Informações do Fab Lab">
+        <div class="login-side-logo">
+          <img src="/img/logo.svg" alt="" width="62" height="62" />
+          <div>
+            <strong>Fab Lab Presidente Prudente</strong>
+            <span>SESI Presidente Prudente</span>
+          </div>
+        </div>
+
+        <div class="side-label">
+          <span>Salas de aula</span>
+          <strong>1A a 5C e 6A a 9C</strong>
+        </div>
+
+        <div class="side-label">
+          <span>Atendimento</span>
+          <strong>Segunda a sexta</strong>
+        </div>
+
+        <div class="side-label">
+          <span>Tempos de reserva</span>
+          <strong>30, 40 ou 50 min</strong>
+        </div>
+
+        <div class="side-label is-stamped">
+          <span>Intervalos</span>
+          <strong>08:40 e 15:50</strong>
+        </div>
+
+        <p>Instale o app na tela inicial para abrir a agenda em tela cheia e receber os avisos das reservas.</p>
+      </aside>
+    </main>
+
+    <footer class="page-footer">Rede Fab Lab Presidente Prudente. Uso interno.</footer>
+
+    <!-- Cadastro de aluno: entra como pendente até a aprovação do admin. -->
+    <dialog class="modal" id="student-register-modal">
+      <form class="modal-card form" id="student-register-form" novalidate>
+        <div class="modal-head">
+          <div>
+            <h2>Conta de aluno</h2>
+            <p class="muted">O administrador do Fab Lab aprova o cadastro antes do primeiro acesso.</p>
+          </div>
+          <button type="button" class="icon-btn" data-close aria-label="Fechar">×</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field field-full">
+            <span>Nome completo</span>
+            <input id="register-name" type="text" autocomplete="name" maxlength="80" required />
+          </label>
+
+          <label class="field">
+            <span>Nome de usuário</span>
+            <input id="register-username" type="text" autocomplete="username" maxlength="30" placeholder="ex.: maria.silva" required />
+          </label>
+
+          <label class="field">
+            <span>RM</span>
+            <input id="register-rm" type="text" inputmode="numeric" maxlength="20" required />
+          </label>
+
+          <label class="field field-full">
+            <span>Senha</span>
+            <input id="register-password" type="password" autocomplete="new-password" minlength="6" required />
+          </label>
+
+          <label class="field field-full">
+            <span>Bio <small>(opcional)</small></span>
+            <textarea id="register-bio" rows="2" maxlength="200" placeholder="O que você gosta de criar no Fab Lab?"></textarea>
+          </label>
+
+          <label class="field field-full">
+            <span>GitHub <small>(opcional)</small></span>
+            <input id="register-github" type="text" maxlength="120" placeholder="usuario ou https://github.com/usuario" />
+          </label>
+        </div>
+
+        <p class="form-error" id="student-register-error" role="alert" hidden></p>
+        <p class="form-success" id="student-register-note" hidden>
+          Cadastro enviado. Aguarde a aprovação do administrador para entrar.
+        </p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="student-register-submit">Enviar cadastro</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/js/common.js?v=20261124a"></script>
+    <script src="/js/pwa.js?v=20261124a"></script>
+    <script src="/js/login.js?v=20261124a"></script>
+  </body>
+</html>

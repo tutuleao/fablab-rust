@@ -1,0 +1,15 @@
+[request]
+method = "POST"
+path = "/api/a%C2%A0b"
+body = '{"username":"professor","password":"fablab123"}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 404
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

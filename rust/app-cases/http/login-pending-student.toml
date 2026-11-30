@@ -1,0 +1,16 @@
+[request]
+method = "POST"
+path = "/api/login"
+body = '{"username":"bia.souza","password":"senha123"}'
+
+[request.headers]
+Content-Type = "application/json"
+
+[response]
+status = 200
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+set-cookie = "fablab_session=[..].[..]; HttpOnly; Path=/; SameSite=Lax; Max-Age=28800"
+x-content-type-options = "nosniff"

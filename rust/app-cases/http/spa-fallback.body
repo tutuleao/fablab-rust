@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#e30613" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Projetos dos alunos e professores da Rede Fab Lab Presidente Prudente." />
+    <title>Projetos — Rede Fab Lab Presidente Prudente</title>
+
+    <link rel="icon" href="/img/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="/img/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Fab Lab" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css?v=20261125a" />
+    <link rel="stylesheet" href="/css/dose.css?v=20261125a" />
+  </head>
+  <body class="projects-page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand brand-small" href="/projetos" aria-label="Rede Fab Lab Presidente Prudente">
+          <span class="brand-mark"><img src="/img/logo.svg" alt="" width="44" height="44" /></span>
+          <span class="brand-text">
+            <strong>REDE FAB LAB</strong>
+            <small>Presidente Prudente</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a class="nav-btn is-active" href="/projetos" aria-current="page">Projetos</a>
+          <a class="nav-btn" href="/app" id="agenda-link" hidden>Agenda</a>
+        </nav>
+
+        <div class="user-menu">
+          <a href="/admin/dashboard" class="nav-admin-link" id="admin-link" hidden>Administração</a>
+          <span class="user-chip">
+            <span class="avatar" id="user-avatar">A</span>
+            <span id="user-name">Aluno</span>
+            <span class="teacher-badge" id="user-teacher-badge" title="Professor" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4 2.5 8.3 12 12.6l7.4-3.4V15h1.8V8.3L12 4Z" />
+                <path d="M6.2 12.1v3.5c0 1.7 2.6 3 5.8 3s5.8-1.3 5.8-3v-3.5L12 14.8l-5.8-2.7Z" />
+              </svg>
+            </span>
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm" id="logout">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container projects-layout">
+      <section class="projects-feed" aria-label="Publicações dos projetos">
+        <form class="card composer" id="post-form" novalidate>
+          <div class="composer-head">
+            <h1>Projetos do Fab Lab</h1>
+            <p class="muted" id="composer-note">
+              Compartilhe o que você criou, com fotos e detalhes do processo.
+            </p>
+          </div>
+
+          <label class="field">
+            <span>Título do projeto</span>
+            <input id="post-title" type="text" maxlength="140" placeholder="Ex.: Braço robótico com sucata" required />
+          </label>
+
+          <label class="field">
+            <span>Descrição</span>
+            <textarea id="post-body" rows="3" maxlength="3000" placeholder="Conte como o projeto surgiu, o que testou e o que aprendeu."></textarea>
+          </label>
+
+          <div class="composer-media">
+            <input type="file" id="post-image" accept="image/jpeg,image/png,image/webp" multiple hidden />
+            <button type="button" class="btn btn-outline btn-sm" id="pick-image">Adicionar imagens</button>
+            <span class="muted" id="image-name">Nenhuma imagem selecionada</span>
+            <button type="button" class="link-btn" id="remove-image" hidden>Remover todas</button>
+          </div>
+
+          <div class="composer-previews" id="image-previews" hidden></div>
+
+          <p class="form-error" id="post-error" role="alert" hidden></p>
+
+          <div class="composer-actions">
+            <span class="muted">Até 5 imagens, 3 MB cada, comprimidas automaticamente.</span>
+            <button type="submit" class="btn btn-primary" id="post-submit">Publicar</button>
+          </div>
+        </form>
+
+        <p class="feed-loading muted" id="feed-loading">Carregando projetos...</p>
+        <div id="feed" aria-live="polite"></div>
+      </section>
+
+      <aside class="projects-side" aria-label="Seu perfil">
+        <div class="card profile-card">
+          <span class="avatar avatar-lg" id="profile-avatar">A</span>
+          <h2 id="profile-name">Aluno</h2>
+          <p class="profile-username" id="profile-username">@aluno</p>
+          <p class="pill" id="profile-role">Aluno</p>
+          <dl class="profile-facts">
+            <div>
+              <dt>RM</dt>
+              <dd id="profile-rm">—</dd>
+            </div>
+            <div>
+              <dt>Bio</dt>
+              <dd id="profile-bio">—</dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a id="profile-github" href="#" target="_blank" rel="noopener" hidden>Ver perfil</a><span id="profile-github-empty">—</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card rules-card">
+          <h2>Como funciona</h2>
+          <p>Professores publicam na hora. Posts de alunos passam pela aprovação do administrador antes de aparecer para todos.</p>
+          <p>Um professor pode compartilhar a autoria de um projeto com o aluno que ajudou a criar.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="page-footer">Rede Fab Lab Presidente Prudente. Uso interno.</footer>
+
+    <dialog class="modal" id="coauthor-modal">
+      <form class="modal-card form" id="coauthor-form" novalidate>
+        <div class="modal-head">
+          <div>
+            <h2>Compartilhar autoria</h2>
+            <p class="muted">O aluno passa a aparecer como dono do projeto junto com você.</p>
+          </div>
+          <button type="button" class="icon-btn" data-close aria-label="Fechar">×</button>
+        </div>
+
+        <label class="field">
+          <span>Nome de usuário do aluno</span>
+          <input id="coauthor-username" type="text" maxlength="40" placeholder="ex.: maria.silva" required />
+        </label>
+
+        <p class="form-error" id="coauthor-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="coauthor-submit">Compartilhar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+    <template id="post-template">
+      <article class="card post-card">
+        <header class="post-head">
+          <span class="avatar post-avatar"></span>
+          <div class="post-ident">
+            <p class="post-authors"></p>
+            <p class="post-meta"></p>
+          </div>
+          <span class="post-status" hidden></span>
+        </header>
+
+        <div class="post-images" hidden></div>
+
+        <div class="post-text">
+          <h2></h2>
+          <p class="post-body"></p>
+        </div>
+
+        <div class="post-actions">
+          <button type="button" class="post-action" data-like aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.7 4.6 13.3a4.8 4.8 0 0 1 0-6.8 4.8 4.8 0 0 1 6.8 0l.6.6.6-.6a4.8 4.8 0 0 1 6.8 6.8l-7.4 7.4Z" /></svg>
+            <span class="like-count">0</span>
+          </button>
+          <button type="button" class="post-action" data-comment>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v12H8l-4 4V4Z" /></svg>
+            <span class="comment-count">0</span>
+          </button>
+          <button type="button" class="post-action" data-share>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 21 3l-8.5 18-2.3-7.2L3 11.5Z" /></svg>
+            <span class="share-count">0</span>
+          </button>
+          <button type="button" class="post-action post-action-wide" data-coauthor hidden>Compartilhar autoria</button>
+          <button type="button" class="post-action post-action-wide is-danger" data-delete hidden>Excluir</button>
+        </div>
+
+        <section class="post-comments">
+          <ul class="comment-list"></ul>
+          <form class="comment-form" data-comment-form>
+            <input type="text" maxlength="500" placeholder="Escreva um comentário..." aria-label="Comentário" required />
+            <button type="submit" class="btn btn-outline btn-sm">Enviar</button>
+          </form>
+        </section>
+      </article>
+    </template>
+
+    <script src="/js/common.js?v=20261125a"></script>
+    <script src="/js/pwa.js?v=20261125a"></script>
+    <script src="/js/projetos.js?v=20261125a"></script>
+  </body>
+</html>

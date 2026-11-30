@@ -1,0 +1,13 @@
+[request]
+method = "GET"
+path = "/projetos"
+
+[response]
+status = 200
+
+[response.headers]
+cache-control = "no-store"
+content-type = "text/html; charset=utf-8"
+referrer-policy = "same-origin"
+x-content-type-options = "nosniff"
+x-frame-options = "DENY"

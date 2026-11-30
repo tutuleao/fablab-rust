@@ -1,0 +1,11 @@
+[request]
+method = "GET"
+path = "/api/config"
+
+[response]
+status = 401
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/json; charset=utf-8"
+x-content-type-options = "nosniff"

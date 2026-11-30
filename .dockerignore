@@ -1,0 +1,7 @@
+# Only rust/app sources, Cargo.lock and public/ go into the image.
+*
+!Dockerfile
+!rust/app/Cargo.toml
+!rust/app/Cargo.lock
+!rust/app/src/
+!public/

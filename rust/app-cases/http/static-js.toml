@@ -1,0 +1,13 @@
+[request]
+method = "GET"
+path = "/js/projetos.js"
+
+[response]
+status = 200
+
+[response.headers]
+cache-control = "no-store"
+content-type = "application/javascript; charset=utf-8"
+referrer-policy = "same-origin"
+x-content-type-options = "nosniff"
+x-frame-options = "DENY"

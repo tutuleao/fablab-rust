@@ -1,0 +1,46 @@
+<!-- Página de render dos ícones. O tools/make-icons.mjs abre esta página no
+     Chrome headless com #s=<lado>&pad=<folga>&bg=<cor> e tira o print. -->
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        background: transparent;
+      }
+
+      img {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <img id="logo" alt="" />
+    <script>
+      const params = new URLSearchParams(location.hash.slice(1));
+      const size = Number(params.get('s') || 512);
+      const pad = Number(params.get('pad') || 0.08);
+      const bg = params.get('bg');
+
+      for (const node of [document.documentElement, document.body]) {
+        node.style.width = size + 'px';
+        node.style.height = size + 'px';
+      }
+
+      if (bg) document.body.style.background = '#' + bg;
+
+      const logo = document.getElementById('logo');
+      logo.width = Math.round(size * (1 - pad * 2));
+      logo.height = logo.width;
+      logo.src = '../public/img/logo.svg';
+    </script>
+  </body>
+</html>
