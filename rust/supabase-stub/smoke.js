@@ -294,6 +294,36 @@ async function main() {
     check('autor exclui o projeto', removePost.status === 200);
     const afterDelete = await call('GET', '/api/posts', { cookie: studentCookie });
     check('projeto sai do feed', !(afterDelete.json.posts || []).some((item) => item.id === postId));
+
+    // Recusa do admin: fotos saem do bucket e as referências somem do post.
+    const photoUrl = 'https://stub.local/storage/v1/object/public/projects/aluno/foto.jpg';
+    const photoPost = await call('POST', '/api/posts', {
+      cookie: studentCookie,
+      body: { title: 'Projeto com foto', body: 'Teste', images: [photoUrl] }
+    });
+    check('projeto com foto é criado', photoPost.status === 201 && photoPost.json.post.images.length === 1, photoPost.text);
+
+    const rejected = await call('POST', `/api/admin/posts/${photoPost.json.post.id}/reject`, { cookie: admin });
+    check('admin recusa o projeto', rejected.status === 200 && rejected.json.post.status === 'rejected', rejected.text);
+    check(
+      'recusa apaga a foto do Storage',
+      stub.deletedObjects.includes('projects/aluno/foto.jpg'),
+      JSON.stringify(stub.deletedObjects)
+    );
+    check(
+      'recusa limpa as fotos do post',
+      (rejected.json.post.images || []).length === 0 && rejected.json.post.imageUrl === '',
+      rejected.text
+    );
+    const photoRow = stub.tables.posts.find((row) => row.id === photoPost.json.post.id);
+    check('banco fica sem image_urls', photoRow && (photoRow.image_urls || []).length === 0);
+
+    const adminDelete = await call('DELETE', `/api/posts/${photoPost.json.post.id}`, { cookie: admin });
+    check('admin exclui post de outro autor', adminDelete.status === 200, adminDelete.text);
+    check(
+      'post apagado sai do banco',
+      !stub.tables.posts.some((row) => row.id === photoPost.json.post.id)
+    );
   } finally {
     app.kill();
     stubServer.server.close();

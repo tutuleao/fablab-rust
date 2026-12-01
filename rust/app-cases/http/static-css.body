@@ -2378,6 +2378,72 @@ dialog.modal::backdrop {
   fill: currentColor;
 }
 
+/* Curtida: o coração bate e solta corações subindo. */
+.post-action[data-like] {
+  position: relative;
+}
+
+.post-action.is-like-pop svg {
+  animation: like-heart 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+}
+
+@keyframes like-heart {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.78);
+  }
+  65% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-burst {
+  position: absolute;
+  left: 4px;
+  bottom: 6px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.like-burst i {
+  position: absolute;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--color-accent);
+  opacity: 0;
+  animation: like-float 0.8s ease-out forwards;
+}
+
+@keyframes like-float {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0), -26px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-action.is-like-pop svg,
+  .like-burst i {
+    animation: none;
+  }
+  .like-burst {
+    display: none;
+  }
+}
+
 .post-action-wide {
   margin-left: auto;
   color: var(--color-accent-deep);

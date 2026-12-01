@@ -593,6 +593,12 @@ impl SupabaseStore {
         if let Some(status) = patch.get("status") {
             row.insert("status".into(), status.clone());
         }
+        if let Some(images) = patch.get("images") {
+            row.insert("image_urls".into(), images.clone());
+        }
+        if let Some(image) = patch.get("imageUrl") {
+            row.insert("image_url".into(), image.clone());
+        }
         if let Some(coauthor) = patch.get("coauthorId") {
             row.insert("coauthor_id".into(), or_null(coauthor));
         }

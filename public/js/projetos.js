@@ -161,6 +161,22 @@
     }
   }
 
+  // Corações subindo do botão depois que a curtida é registrada.
+  function popHearts(button) {
+    const burst = document.createElement('span');
+    burst.className = 'like-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    [-10, 0, 10].forEach((offset, index) => {
+      const heart = document.createElement('i');
+      heart.textContent = '♥';
+      heart.style.setProperty('--dx', `${offset}px`);
+      heart.style.animationDelay = `${index * 60}ms`;
+      burst.append(heart);
+    });
+    button.append(burst);
+    window.setTimeout(() => burst.remove(), 1100);
+  }
+
   function renderPost(post) {
     const node = elements.template.content.firstElementChild.cloneNode(true);
     node.dataset.postId = post.id;
@@ -236,6 +252,12 @@
         likeCount.textContent = String(result.count);
         likeButton.classList.toggle('is-active', result.liked);
         likeButton.setAttribute('aria-pressed', String(result.liked));
+        if (result.liked) {
+          likeButton.classList.remove('is-like-pop');
+          void likeButton.offsetWidth;
+          likeButton.classList.add('is-like-pop');
+          popHearts(likeButton);
+        }
       } catch (error) {
         FabLab.toast(error.message, 'error');
       }

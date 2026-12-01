@@ -23,8 +23,8 @@
       href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/styles.css?v=20261125a" />
-    <link rel="stylesheet" href="/css/dose.css?v=20261125a" />
+    <link rel="stylesheet" href="/css/styles.css?v=20261201a" />
+    <link rel="stylesheet" href="/css/dose.css?v=20261201a" />
   </head>
   <body class="projects-page">
     <header class="topbar">
@@ -203,8 +203,8 @@
       </article>
     </template>
 
-    <script src="/js/common.js?v=20261125a"></script>
-    <script src="/js/pwa.js?v=20261125a"></script>
-    <script src="/js/projetos.js?v=20261125a"></script>
+    <script src="/js/common.js?v=20261201a"></script>
+    <script src="/js/pwa.js?v=20261201a"></script>
+    <script src="/js/projetos.js?v=20261201a"></script>
   </body>
 </html>

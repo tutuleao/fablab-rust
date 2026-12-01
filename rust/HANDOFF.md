@@ -87,5 +87,9 @@ escolhido automaticamente. Sem `SUPABASE_*`, cai no JSON local.
   imita apenas o subconjunto de query usado. Rodar contra um projeto de teste
   antes de qualquer produção (as migrations `supabase/*.sql` precisam estar
   aplicadas, incluindo os defaults de `created_at`/`id`).
+- Recusar um projeto apaga as fotos do bucket `projects` e limpa `image_urls`
+  (melhor esforço: falha do Storage não impede a recusa). Excluir um post
+  publicado **não** apaga as fotos — só a recusa.
+- O upload precisa do bucket: rode `supabase/migration-project-images.sql`.
 - Sem deploy. Publicar exige autorização explícita e passa por
   `C:\Users\Aluno\fablab-deploy` (`vercel deploy --prod`).

@@ -21,7 +21,7 @@
       "rm": "",
       "bio": "Coordena o Fab Lab.",
       "github": "fablab",
-      "passwordHash": "3ac788874b0daa912706804f49f6be9f:97bdda28d05a83857a75c0e553d8b3f82d56d947183cf913e060ca56448f6d0462c9abbccc5bcf34896a8a04ca811bcfd0cf4d77e749a19b83405e8f7adf1b3a",
+      "passwordHash": "0efc70523ee94ec0fb9a37eb1cae19ca:dba134471251e4951b6bf5fd678ddb34562f7087e2a644d8e448d5150c85bb86ad3328a7b7fa9085115d2c71162084ebd2098a105d6f2087c8dd30375e0d1b4d",
       "createdAt": "2026-01-01T12:00:00.000Z"
     },
     {
@@ -49,7 +49,7 @@
       "createdAt": "2026-01-01T12:00:00.000Z"
     },
     {
-      "id": "800597b0-e21e-4f72-8085-1181badc8abd",
+      "id": "9939a94a-bb03-4948-9177-01528d3cd95a",
       "name": "Professor Novo",
       "username": "professor.novo",
       "role": "user",
@@ -57,11 +57,11 @@
       "rm": "",
       "bio": "",
       "github": "",
-      "passwordHash": "b2eed0cc918e4eae5c8060daf08555cf:2680e5883386cb432638627599a39895bcb4062c86806f35ab0681815b202d1c76ca572176599252b88b849632cd72e7e78e867e48276c9d63144e4f73fcaf6d",
-      "createdAt": "2026-11-27T18:13:32.553Z"
+      "passwordHash": "cb99febb588aeaba7de4a99e95b2e315:81d7dbb14d4ed9f1b55ea74a559df9df5644a6e8c1dd9bc29a78763d1263fc73c9ec78424bc9194301fac4df95eddf9d6df6de1bf2db5a82617f0040f5cd5b07",
+      "createdAt": "2026-12-01T14:20:01.918Z"
     },
     {
-      "id": "7b7410a7-ada5-468b-8f8d-d9b498e7914a",
+      "id": "fc10ac9e-0f2c-4921-800b-04a8ec78826f",
       "name": "Novo Aluno",
       "username": "novo.aluno",
       "role": "student",
@@ -69,8 +69,8 @@
       "rm": "RB1234",
       "bio": "",
       "github": "",
-      "passwordHash": "a6c8ab2b53ada899a85298b770a5b9ed:9c0b8a0cac9bca77ed289c335f6fc84c5f7fc9fa192d9d08c67ca81a39afcb195bc66fadc3a9abb3be358d71a997148f6b800ad7229f1667b5dcf19612a8f743",
-      "createdAt": "2026-11-27T18:13:41.776Z"
+      "passwordHash": "43b9a0d6257c04532a6856a342f8c074:f42d0192614d3b57fab22eac37f838b244058892cca0ee9d370f62d7617ea7e716765ec0ce5ccc1ebfa76a758eff8a0f37d2ae0568d1b08c2aadd171c640d5b7",
+      "createdAt": "2026-12-01T14:20:11.267Z"
     }
   ],
   "machines": [
@@ -95,9 +95,9 @@
       "createdAt": "2026-01-01T12:00:00.000Z"
     },
     {
-      "id": "ce56c3b5-2777-4587-b88f-76353cf73814",
+      "id": "30f4581f-778d-41cc-9906-944ad771fcec",
       "name": "Máquina nova",
-      "createdAt": "2026-11-27T18:13:31.241Z"
+      "createdAt": "2026-12-01T14:20:00.584Z"
     }
   ],
   "bookings": [
@@ -124,7 +124,7 @@
       "machineId": "6a000000-0000-4000-8000-000000000001",
       "machineName": "Impressora 3D grande",
       "createdAt": "2026-01-01T12:00:00.000Z",
-      "doneAt": "2026-11-27T18:13:28.628Z"
+      "doneAt": "2026-12-01T14:19:57.959Z"
     }
   ],
   "studentVisits": [
@@ -147,8 +147,8 @@
       "purpose": "Projeto de ciências",
       "students": 5,
       "avgTime": "50 min",
-      "id": "8ce1e9fa-9a6a-4ebb-a99c-b793cc723bfa",
-      "createdAt": "2026-11-27T18:13:33.876Z"
+      "id": "50902f80-24f2-461e-ba2b-18a5e4405e3c",
+      "createdAt": "2026-12-01T14:20:03.258Z"
     }
   ],
   "visitRequests": [
@@ -164,7 +164,7 @@
       "status": "accepted",
       "seen": true,
       "createdAt": "2026-01-01T12:00:00.000Z",
-      "decidedAt": "2026-11-27T18:13:33.878Z"
+      "decidedAt": "2026-12-01T14:20:03.259Z"
     }
   ],
   "posts": [
@@ -211,7 +211,7 @@
       "shares": [],
       "comments": [],
       "createdAt": "2026-01-01T12:00:00.000Z",
-      "updatedAt": "2026-11-27T18:13:28.623Z"
+      "updatedAt": "2026-12-01T14:19:57.953Z"
     },
     {
       "id": "99999999-9999-4999-8999-999999999999",
@@ -235,13 +235,13 @@
       "imageUrl": "",
       "images": [],
       "status": "pending",
-      "id": "8fed274a-d9e9-41a2-b34d-5741eb7a2527",
+      "id": "8c454a65-f34b-4bbe-a175-4a21ebef503c",
       "coauthorId": null,
       "likes": [],
       "shares": [],
       "comments": [],
-      "createdAt": "2026-11-27T18:13:39.151Z",
-      "updatedAt": "2026-11-27T18:13:39.151Z"
+      "createdAt": "2026-12-01T14:20:08.577Z",
+      "updatedAt": "2026-12-01T14:20:08.577Z"
     }
   ],
   "postLikes": [

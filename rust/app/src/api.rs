@@ -718,6 +718,7 @@ fn handle_api(store: &mut Backend, ctx: &Ctx) -> Response {
                     json!({ "error": "Você só pode excluir as suas próprias publicações." }),
                 );
             }
+            // shortcut: apagar o post não remove as fotos do bucket (só a recusa remove), quando houver demanda.
             store.delete_post(id);
             return json_response(200, json!({ "ok": true }));
         }
@@ -754,9 +755,18 @@ fn handle_api(store: &mut Backend, ctx: &Ctx) -> Response {
                 let Some(post) = store.find_post(id) else {
                     return json_response(404, json!({ "error": "Publicação não encontrada." }));
                 };
-                let status = if action == "approve" { "published" } else { "rejected" };
+                let rejecting = action == "reject";
+                let status = if rejecting { "rejected" } else { "published" };
+                if rejecting {
+                    delete_post_images(&post);
+                }
                 let mut patch = Map::new();
                 patch.insert("status".into(), json!(status));
+                if rejecting {
+                    // As fotos foram apagadas do Storage: some com as referências.
+                    patch.insert("images".into(), json!([]));
+                    patch.insert("imageUrl".into(), json!(""));
+                }
                 let Some(updated) = store.update_post(
                     post.get("id").and_then(Value::as_str).unwrap_or(id),
                     patch,
@@ -1767,8 +1777,64 @@ fn handle_post_action(store: &mut Backend, ctx: &Ctx, id: &str, action: &str) ->
     json_response(200, json!({ "post": post_view(&updated, &users, &user) }))
 }
 
-async fn handle_upload(state: &AppState, ctx: &Ctx) -> Response {
-    let (prepared, user_id) = {
+// Credenciais do Supabase Storage: as mesmas do banco, com overrides de teste.
+// Variável vazia conta como ausente, igual ao `||` do Node.
+fn storage_env(name: &str) -> Option<String> {
+    std::env::var(name)
+        .ok()
+        .map(|value| value.trim().to_string())
+        .filter(|value| !value.is_empty())
+}
+
+fn storage_config() -> Option<(String, String, String)> {
+    let base = storage_env("SUPABASE_STORAGE_URL")
+        .or_else(|| storage_env("SUPABASE_URL").map(|url| format!("{}/storage/v1", url.trim_end_matches('/'))))
+        .map(|base| base.trim_end_matches('/').to_string())
+        .unwrap_or_default();
+    let key = storage_env("SUPABASE_STORAGE_KEY")
+        .or_else(|| storage_env("SUPABASE_SERVICE_ROLE_KEY"))
+        .unwrap_or_default();
+    let bucket = storage_env("SUPABASE_STORAGE_BUCKET").unwrap_or_else(|| "projects".to_string());
+    if base.is_empty() || key.is_empty() {
+        return None;
+    }
+    Some((base, key, bucket))
+}
+
+// Apaga do bucket as fotos públicas de um post. Melhor esforço: falha de
+// Storage não impede a recusa.
+fn delete_post_images(post: &Value) {
+    let Some((base, key, bucket)) = storage_config() else {
+        return;
+    };
+    let agent = ureq::AgentBuilder::new()
+        .timeout(std::time::Duration::from_secs(10))
+        .build();
+    let images = post
+        .get("images")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    for image in &images {
+        let Some(url) = image.as_str() else { continue };
+        // URL pública: {base}/object/public/{bucket}/{caminho}
+        let Some((_, rest)) = url.split_once("/object/public/") else {
+            continue;
+        };
+        let prefix = format!("{bucket}/");
+        let Some(path) = rest.strip_prefix(&prefix) else {
+            continue;
+        };
+        let endpoint = format!("{base}/object/{bucket}/{path}");
+        let _ = agent
+            .request("DELETE", &endpoint)
+            .set("apikey", &key)
+            .set("Authorization", &format!("Bearer {key}"))
+            .call();
+    }
+}
+
+async fn handle_upload(state: &AppState, ctx: &Ctx) -> Response {    let (prepared, user_id) = {
         let mut store = state.store.lock().expect("store lock");
         let user = match require_auth(&mut store, ctx) {
             Ok(user) => user,
@@ -1791,31 +1857,12 @@ async fn handle_upload(state: &AppState, ctx: &Ctx) -> Response {
                 json!({ "error": "Imagem muito grande (máx. 3 MB depois de comprimida)." }),
             );
         }
-        let base = std::env::var("SUPABASE_STORAGE_URL")
-            .ok()
-            .or_else(|| {
-                std::env::var("SUPABASE_URL")
-                    .ok()
-                    .map(|url| format!("{}/storage/v1", url.trim_end_matches('/')))
-            })
-            .unwrap_or_default();
-        let base = base.trim_end_matches('/').to_string();
-        let key = std::env::var("SUPABASE_STORAGE_KEY")
-            .ok()
-            .or_else(|| std::env::var("SUPABASE_SERVICE_ROLE_KEY").ok())
-            .unwrap_or_default()
-            .trim()
-            .to_string();
-        if base.is_empty() || key.is_empty() {
+        let Some((base, key, bucket)) = storage_config() else {
             return json_response(
                 503,
                 json!({ "error": "Upload de imagens não configurado. Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY na Vercel." }),
             );
-        }
-        let bucket = std::env::var("SUPABASE_STORAGE_BUCKET")
-            .unwrap_or_else(|_| "projects".to_string())
-            .trim()
-            .to_string();
+        };
         let extension = match mime {
             "image/jpeg" => "jpg",
             "image/png" => "png",

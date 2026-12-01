@@ -1,6 +1,6 @@
 /* Service worker do Fab Lab: instalação na tela inicial, notificações do
    administrador e uma casca offline. */
-const VERSION = 'fablab-v6';
+const VERSION = 'fablab-v7';
 const SHELL = [
   '/',
   '/css/styles.css',

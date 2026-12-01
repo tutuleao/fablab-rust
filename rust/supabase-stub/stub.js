@@ -21,6 +21,9 @@ const tables = {
   post_shares: []
 };
 
+// Caminhos de objeto apagados do bucket, na ordem em que chegaram.
+const deletedObjects = [];
+
 const defaults = {
   users: () => ({ status: 'active', rm: '', bio: '', github: '', created_at: nowIso() }),
   machines: () => ({ created_at: nowIso() }),
@@ -116,6 +119,13 @@ function makeRow(table, input) {
 async function handle(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const table = url.pathname.replace(/^\/rest\/v1\//, '');
+  // Storage: o app só usa DELETE de objeto (imagens de post recusado).
+  if (url.pathname.startsWith('/storage/v1/object/')) {
+    if (req.method === 'DELETE') {
+      deletedObjects.push(url.pathname.replace('/storage/v1/object/', ''));
+    }
+    return send(res, 200, { message: 'ok' });
+  }
   if (!tables[table]) {
     res.writeHead(404, { 'content-type': 'application/json' });
     return res.end(JSON.stringify({ message: `tabela ${table} nao existe`, code: '42P01' }));
@@ -173,7 +183,7 @@ function start() {
   });
 }
 
-module.exports = { start, tables };
+module.exports = { start, tables, deletedObjects };
 
 if (require.main === module) {
   start().then(({ port }) => console.log(`stub postgrest em http://127.0.0.1:${port}/rest/v1`));
