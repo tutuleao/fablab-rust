@@ -823,7 +823,10 @@ fn handle_api(store: &mut Backend, ctx: &Ctx) -> Response {
                     "room": booking.get("room"),
                     "start": booking.get("start"),
                     "end": booking.get("end"),
-                    "students": booking.get("students")
+                    "students": booking.get("students"),
+                    "purpose": booking.get("purpose"),
+                    "machineName": booking.get("machineName"),
+                    "teacher": booking.get("userName")
                 })
             })
             .collect();
